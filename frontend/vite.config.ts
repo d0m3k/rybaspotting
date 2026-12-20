@@ -26,6 +26,22 @@ export default defineConfig({
         // Navigate fallback serves index.html (fetched from network since it's not precached)
         navigateFallback: '/index.html',
         runtimeCaching: [
+          // Karla webfont is shared with dom3k.pl / rozszerzify; cache it so the
+          // app still renders with the family font while offline.
+          {
+            urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'google-fonts-stylesheets' },
+          },
+          {
+            urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'google-fonts-webfonts',
+              expiration: { maxEntries: 30, maxAgeSeconds: 60 * 60 * 24 * 365 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
           {
             urlPattern: /^\/api\/.*/,
             handler: 'NetworkFirst',
