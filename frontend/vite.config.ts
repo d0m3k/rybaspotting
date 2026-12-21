@@ -26,8 +26,9 @@ export default defineConfig({
         // Navigate fallback serves index.html (fetched from network since it's not precached)
         navigateFallback: '/index.html',
         runtimeCaching: [
-          // Karla webfont is shared with dom3k.pl / rozszerzify; cache it so the
-          // app still renders with the family font while offline.
+          // Atkinson Hyperlegible Next webfont is shared with dom3k.pl /
+          // rozszerzify; cache it so the app still renders with the family
+          // font while offline.
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
             handler: 'StaleWhileRevalidate',
